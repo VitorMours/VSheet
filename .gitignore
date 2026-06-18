@@ -1,0 +1,23 @@
+# --- Configurações Gerais da Raiz ---
+.DS_Store
+.vscode/
+.idea/
+.env
+
+# --- Ignorar pastas de dependências (em qualquer subpasta) ---
+**/node_modules/
+
+# --- Ignorar Builds e artefatos de compilação ---
+# React (frontend)
+frontend/dist/
+frontend/build/
+
+# Express (backend)
+backend/dist/
+backend/coverage/
+
+# --- Logs e arquivos de debug ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
