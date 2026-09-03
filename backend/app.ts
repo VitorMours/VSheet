@@ -1,5 +1,6 @@
 import express from "express";
 import userRouter from "./src/routes/usersRoutes";
+import morgan from "morgan";
 
 class App {
     app: express.Application;
@@ -11,12 +12,13 @@ class App {
     }
 
     middlewares() {
+        this.app.use(morgan("dev"));
         this.app.use(express.json());
         this.app.use(express.urlencoded({ extended: true }));
     }
 
     routes() {
-        this.app.use("users", userRouter);
+        this.app.use("/users", userRouter);
     }
 }
 

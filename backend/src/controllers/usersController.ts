@@ -1,15 +1,19 @@
 import { Request, Response } from "express";
+import User from "../models/userModel";
+
 
 class UserController {
-    public index(req: Request, res: Response) {
+    async index(req: Request, res: Response) {
         try{
-            return res.status(200).json();
-        }catch(error){}
-            return res.status(500).json({ message: "Erro ao buscar usuários." }
-        );
+            const result = await User.findAll();
+            return res.status(200).json(result);
+        }catch(error){
+            console.log(error)
+            return res.status(500).json({ message: "Erro ao buscar usuários." });
+        }
     }
 
-    public store(req: Request, res: Response) {
+    async store(req: Request, res: Response) {
         
     }
 }
