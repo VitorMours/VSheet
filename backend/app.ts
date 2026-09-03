@@ -1,5 +1,5 @@
 import express from "express";
-
+import userRouter from "./src/routes/usersRoutes";
 
 class App {
     app: express.Application;
@@ -7,17 +7,17 @@ class App {
     constructor() {
         this.app = express();
         this.middlewares();
-        this.routes()
+        this.routes();
     }
 
     middlewares() {
         this.app.use(express.json());
-        this.app.use(express.urlencoded({ extended: true }))
+        this.app.use(express.urlencoded({ extended: true }));
     }
 
-    routes() {}
-
-
+    routes() {
+        this.app.use("users", userRouter);
+    }
 }
 
 
