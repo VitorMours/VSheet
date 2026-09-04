@@ -1,5 +1,5 @@
 import { Model, ModelStatic, Sequelize } from "sequelize";
-import { sequelizeConfig } from "../config/database";
+import getDatabaseConfig from "../config/database";
 import User from "../models/userModel";
 
 interface CustomModelStatic extends ModelStatic<Model>{
@@ -9,7 +9,7 @@ interface CustomModelStatic extends ModelStatic<Model>{
 
 const models: CustomModelStatic[] = [User];
 
-export const connection = new Sequelize(sequelizeConfig);
+export const connection = new Sequelize(getDatabaseConfig());
 
 models.forEach((model) => model.initialize(connection));
 models.forEach((model) => {
@@ -21,7 +21,7 @@ models.forEach((model) => {
 export async function assertDatabaseConnection(): Promise<void> {
   try {
     await connection.authenticate();
-    console.log("PostgreSQL conectado com sucesso via Docker.");
+    console.log("Banco de dados conectado com sucesso via Docker.");
   } catch (error) {
     console.error("Não foi possível conectar ao banco de dados:", error);
     process.exit(1);
