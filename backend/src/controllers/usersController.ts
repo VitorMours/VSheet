@@ -1,5 +1,7 @@
 import { Request, Response } from "express";
+import bcrypt from "bcryptjs";
 import User from "../models/userModel";
+import Auth from "../models/authModel";
 
 
 class UserController {
@@ -32,9 +34,28 @@ class UserController {
 
     async store(req: Request, res: Response) {
         try{
-            const data = req.body;
-            const user = User.create(data);
-            return res.status(201).json(user)
+            const { firstName, lastName, email, password } = req.body;
+
+            if (!firstName || !lastName || !email || !password) {
+                return res.status(400).json({ message: "firstName, lastName, email and password are required" });
+            }
+
+            const existingUser = await User.findOne({ where: { email } });
+            if (existingUser) {
+                return res.status(409).json({ message: "User already exists" });
+            }
+
+            const user = await User.create({ firstName, lastName, email });
+            const hash = await bcrypt.hash(password, 10);
+
+            await Auth.create({ userId: user.id, hash });
+
+            return res.status(201).json({
+                id: user.id,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                email: user.email,
+            });
         }catch(error){
             console.log(error)
             return res.status(500).json({ message: "Erro ao criar usuário." });

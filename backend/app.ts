@@ -1,5 +1,7 @@
 import express from "express";
 import userRouter from "./src/routes/usersRoutes";
+import authRouter from "./src/routes/authRoutes";
+import authMiddleware from "./src/middlewares/headerMiddleware";
 import morgan from "morgan";
 
 class App {
@@ -18,7 +20,8 @@ class App {
     }
 
     routes() {
-        this.app.use("/users", userRouter);
+        this.app.use("/users", authMiddleware, userRouter);
+        this.app.use("/auth", authRouter);
     }
 }
 
